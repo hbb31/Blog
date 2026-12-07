@@ -12,7 +12,7 @@ test('category and tag filters work without JavaScript', async ({ page }) => {
   ).toHaveAttribute('aria-current', 'page');
   const titles = await page.locator('.post-list .post-card__title').allInnerTexts();
   expect(titles).toContain('A slower kitchen');
-  expect(titles).not.toContain('The quiet case for boring technology');
+  expect(titles).not.toContain('The 10 best AI repos on GitHub right now');
 
   await page.getByRole('link', { name: '#writing' }).click();
   await expect(page).toHaveURL(/\/blog\/tag\/writing\/$/);

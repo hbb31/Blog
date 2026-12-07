@@ -8,7 +8,7 @@ const pages = [
   '/blog/category/memes/',
   '/blog/meme-of-the-week/',
   '/blog/tag/habits/',
-  '/blog/the-quiet-case-for-boring-technology/',
+  '/blog/10-best-github-ai-repos/',
   '/about/',
   '/contact/',
   '/search/?q=focus',

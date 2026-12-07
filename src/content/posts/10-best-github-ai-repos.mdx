@@ -1,0 +1,191 @@
+---
+title: The 10 best AI repos on GitHub right now
+excerpt: Run models on your own machine, automate workflows, build agents and generate images. Ten open-source AI projects that are worth your time, and how to try each one.
+status: published
+publishedAt: 2026-12-07
+categories:
+  - information-technology
+tags:
+  - ai
+  - github
+  - open-source
+  - self-hosting
+featured: true
+coverImage: ../../assets/images/posts/10-best-github-ai-repos/coverImage.jpg
+coverAlt: Title graphic reading "10 AI repos on GitHub worth your time", with a list of the ten repository names on cards
+coverCaption: Star counts and details checked on 7 December 2026.
+---
+
+GitHub is drowning in AI projects. New repos rack up tens of thousands of stars in a week, then go quiet a month later. So instead of chasing whatever is trending today, this list sticks to projects that are useful, actively maintained and established enough that they will still be around next year.
+
+Each entry covers what it does, who it is for, and the quickest way to try it.
+
+## How these were picked
+
+- **Actually useful.** It has to solve a real problem for someone who works in IT, builds things, or is simply curious about AI.
+- **Alive.** Every project here had new commits in the week this was written.
+- **Established.** Big, active communities and a track record, not just a spike of stars.[^1]
+- **Runs on your own kit.** Most of these can run on your own machine or server, so your data stays with you.
+
+## 1. Ollama: run AI models on your own machine
+
+[ollama/ollama](https://github.com/ollama/ollama) · ★ 189k · MIT licence · Go
+
+If you only try one thing on this list, make it Ollama. It downloads and runs open models (Qwen, Gemma, DeepSeek, gpt-oss and many more) on your own computer with a single command, and exposes a local API that lots of other tools can talk to. No cloud account, no per-message cost, and nothing leaves your machine.
+
+**Best for:** anyone who wants a private, offline AI assistant, or a local model to build on.
+
+```bash
+# macOS / Linux
+curl -fsSL https://ollama.com/install.sh | sh
+
+# Windows (PowerShell)
+irm https://ollama.com/install.ps1 | iex
+```
+
+## 2. Open WebUI: a ChatGPT-style interface you host yourself
+
+[open-webui/open-webui](https://github.com/open-webui/open-webui) · ★ 160k · Open WebUI licence · Svelte
+
+Open WebUI gives you a polished chat interface in the browser, with conversation history, document uploads, multiple users and model switching. It works with Ollama out of the box and with any OpenAI-compatible API. Pair it with Ollama and you have a private ChatGPT for your home lab or your team.
+
+**Best for:** giving non-technical people a friendly front end to local or company-approved models.
+
+```bash
+docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway \
+  -v open-webui:/app/backend/data --name open-webui --restart always \
+  ghcr.io/open-webui/open-webui:main
+```
+
+Then open `http://localhost:3000`.
+
+## 3. llama.cpp: the engine under the hood
+
+[ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) · ★ 138k · MIT licence · C++
+
+llama.cpp is the high-performance inference engine that makes running large models on ordinary hardware possible, including laptops without a big graphics card. Many friendlier tools build on it. Using it directly gives you the most control and an OpenAI-compatible server in one command.
+
+**Best for:** squeezing the best performance out of your hardware, and tinkerers who like to know what is going on underneath.
+
+```bash
+curl -LsSf https://llama.app/install.sh | sh
+llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF
+```
+
+## 4. n8n: workflow automation with AI built in
+
+[n8n-io/n8n](https://github.com/n8n-io/n8n) · ★ 213k · Sustainable Use licence (fair-code) · TypeScript
+
+n8n is a visual automation tool, like Zapier or Power Automate, that you can host yourself. It has 400+ integrations and first-class AI nodes, so you can build flows like "summarise every new support ticket and post it to Teams" or "triage this inbox with a local model" without writing much code.
+
+**Best for:** IT and ops people who want to automate the boring parts of the job.
+
+```bash
+docker volume create n8n_data
+docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
+```
+
+## 5. Dify: build AI apps and agents visually
+
+[langgenius/dify](https://github.com/langgenius/dify) · ★ 163k · Dify Open Source licence · Python
+
+Dify is a workspace for building AI applications: chatbots that answer from your own documents (RAG), multi-step agent workflows and tools, all designed on a visual canvas and published as an app or API. It supports most commercial and local models.
+
+**Best for:** teams who want an internal "ask our documentation" bot or AI workflows without building the plumbing from scratch.
+
+```bash
+git clone https://github.com/langgenius/dify.git
+cd dify/docker
+cp .env.example .env
+docker compose up -d
+```
+
+## 6. LangChain: the developer framework for agents
+
+[langchain-ai/langchain](https://github.com/langchain-ai/langchain) · ★ 150k · MIT licence · Python
+
+LangChain is the most widely used code library for building applications on top of language models: connecting models to tools, data sources and memory, and orchestrating agents. Its sister project LangGraph handles longer-running, more reliable agents.
+
+**Best for:** developers who want to write AI features into their own apps, with any model provider.
+
+```bash
+pip install langchain
+```
+
+## 7. Hugging Face Transformers: the model library everyone uses
+
+[huggingface/transformers](https://github.com/huggingface/transformers) · ★ 170k · Apache 2.0 licence · Python
+
+Transformers is the standard library for working with modern AI models, covering text, vision, audio and multimodal. It gives you access to hundreds of thousands of models on the Hugging Face Hub, for both running and training them. If you want to learn how AI models actually work, this is where most people start.
+
+**Best for:** learning, experimenting and fine-tuning models in Python.
+
+```bash
+pip install "transformers[torch]"
+```
+
+## 8. vLLM: serve models at scale
+
+[vllm-project/vllm](https://github.com/vllm-project/vllm) · ★ 98k · Apache 2.0 licence · Python
+
+Where Ollama is perfect for one person, vLLM is built for serving many users at once. Its PagedAttention technique makes far better use of GPU memory, which means more requests per second from the same hardware. It exposes an OpenAI-compatible API, so existing apps can switch to it easily.
+
+**Best for:** running a shared, self-hosted model for a whole team or product, on a proper GPU server.
+
+```bash
+pip install vllm
+vllm serve Qwen/Qwen3-0.6B
+```
+
+## 9. ComfyUI: image and video generation, node by node
+
+[Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) · ★ 150k · GPL-3.0 licence · Python
+
+ComfyUI is the most powerful open tool for generating images and video with diffusion models. You build a pipeline by connecting nodes on a canvas: model, prompt, sampler, upscaler and so on. It has a learning curve, but nothing else gives you this much control, and the community shares ready-made workflows for almost everything.
+
+**Best for:** creators and the curious. Yes, it makes memes.
+
+```bash
+git clone https://github.com/Comfy-Org/ComfyUI.git
+cd ComfyUI
+pip install -r requirements.txt
+python main.py
+```
+
+## 10. Browser Use: let an AI agent drive a web browser
+
+[browser-use/browser-use](https://github.com/browser-use/browser-use) · ★ 123k · MIT licence · Python
+
+Browser Use gives an AI agent a real Chrome browser. Describe a task in plain English ("find the cheapest flight on these dates", "fill in this form from that spreadsheet") and the agent clicks, types and reads its way through websites to get it done. It is one of the clearest demonstrations of where AI agents are heading.
+
+**Best for:** automating web tasks that have no API, and seeing agents in action.
+
+```bash
+pip install browser-use
+browser-use login
+```
+
+<PullQuote quote="The quickest win on this list: Ollama plus Open WebUI. Ten minutes, and you have a private AI assistant that never sends your data anywhere." />
+
+## Honourable mentions
+
+- **[OpenHands](https://github.com/OpenHands/OpenHands)** (★ 95k, MIT). An open-source AI software engineer that can write code, run commands and open pull requests.
+- **[Whisper](https://github.com/openai/whisper)** (★ 114k, MIT). Excellent speech-to-text that runs locally, great for transcribing meetings. Development has slowed, but it still works well.
+- **[LibreChat](https://github.com/LibreChat-AI/LibreChat)** (★ 48k, MIT). A self-hosted chat platform that puts many AI providers behind one interface, with multi-user sign-in.
+- **[LLMs from scratch](https://github.com/rasbt/LLMs-from-scratch)** (★ 110k). Build a ChatGPT-like model yourself in PyTorch, step by step. The best way to understand what is really going on.
+
+## Before you install anything
+
+<Callout tone="warning" title="A few sensible precautions">
+Read install scripts before piping them into your shell, and prefer the official Docker images where they exist. Check the licence before using a tool at work: several projects here (n8n, Dify, Open WebUI) use custom licences with conditions for commercial use.[^2] And don't connect an AI agent to real accounts or company data until you understand exactly what it can do.
+</Callout>
+
+## Where to start
+
+If you are new to all this, install **Ollama**, add **Open WebUI**, and spend an evening chatting with a few different models. Once you are comfortable, pick the project that matches what you actually want to do: **n8n** or **Dify** to automate work, **LangChain** to build, **ComfyUI** to create.
+
+Got a favourite AI repo that should be on this list? Tell me through the [contact page](/contact/).
+
+[^1]: Star counts are approximate and were checked on 7 December 2026. Stars measure popularity, not quality, so they were only one factor in the ranking.
+
+[^2]: This is not legal advice. Each project's LICENSE file has the exact terms, and they can change between releases.
