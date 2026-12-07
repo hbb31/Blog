@@ -53,3 +53,13 @@
   from = "/blog/the-quiet-case-for-boring-technology"
   to = "/blog/10-best-github-ai-repos/"
   status = 301
+
+[[redirects]]
+  from = "/blog/games-i-keep-coming-back-to/"
+  to = "/blog/gta-6-reviews-what-the-critics-say/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/games-i-keep-coming-back-to"
+  to = "/blog/gta-6-reviews-what-the-critics-say/"
+  status = 301

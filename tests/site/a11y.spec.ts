@@ -9,6 +9,7 @@ const pages = [
   '/blog/meme-of-the-week/',
   '/blog/tag/habits/',
   '/blog/10-best-github-ai-repos/',
+  '/blog/gta-6-reviews-what-the-critics-say/',
   '/about/',
   '/contact/',
   '/search/?q=focus',
