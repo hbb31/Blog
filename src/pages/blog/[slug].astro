@@ -13,6 +13,7 @@ import { mdxComponents } from '../../components/mdx';
 import {
   getAuthor,
   getCategoryMap,
+  getCategoryTones,
   getPosts,
   getSettings,
   formatDate,
@@ -35,6 +36,7 @@ export const getStaticPaths = (async () => {
 const { post, older, newer } = Astro.props;
 const { data } = post;
 const { Content, headings } = await render(post);
+const tones = await getCategoryTones();
 const [author, settings, categoryMap, allPosts] = await Promise.all([
   getAuthor(),
   getSettings(),
@@ -85,7 +87,7 @@ const jsonLd = {
         <ul class="post__cats" aria-label="Categories">
           {categories.map((c) => (
             <li>
-              <a class="chip" href={categoryUrl(c.id)} data-pagefind-filter="category">
+              <a class="badge" data-tone={tones.get(c.id)} href={categoryUrl(c.id)} data-pagefind-filter="category">
                 {c.data.name}
               </a>
             </li>
@@ -313,7 +315,18 @@ const jsonLd = {
     letter-spacing: -0.02em;
     font-weight: var(--weight-display);
     font-size: var(--text-2xl);
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .related__grid {
+    display: grid;
+    gap: var(--space-6) var(--space-5);
+  }
+
+  @media (min-width: 40rem) {
+    .related__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .draft-badge {

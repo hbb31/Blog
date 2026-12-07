@@ -37,6 +37,12 @@ export async function getCategories(): Promise<Category[]> {
   return cats.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 }
 
+/** Badge colour slot (1–6, see --color-cat-N in tokens.css) for each category, by menu order. */
+export async function getCategoryTones(): Promise<Map<string, number>> {
+  const cats = await getCategories();
+  return new Map(cats.map((c, i) => [c.id, (i % 6) + 1]));
+}
+
 export async function getCategoryMap(): Promise<Map<string, Category>> {
   return new Map((await getCategories()).map((c) => [c.id, c]));
 }

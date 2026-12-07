@@ -225,3 +225,76 @@ select {
   font-size: var(--text-xs);
   min-height: 32px;
 }
+
+/* Category badges: solid colour per category (tone set by menu order). */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-cat-1);
+  color: var(--color-badge-text);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+a.badge:hover {
+  color: var(--color-badge-text);
+  text-decoration: underline;
+}
+
+.badge[data-tone='2'] {
+  background: var(--color-cat-2);
+}
+.badge[data-tone='3'] {
+  background: var(--color-cat-3);
+}
+.badge[data-tone='4'] {
+  background: var(--color-cat-4);
+}
+.badge[data-tone='5'] {
+  background: var(--color-cat-5);
+}
+.badge[data-tone='6'] {
+  background: var(--color-cat-6);
+}
+
+/* Section headings on magazine pages: bold label with an accent bar and a "View all" link. */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.section-head__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+}
+
+.section-head__title::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--section-tone, var(--color-accent));
+}
+
+.section-head__more {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}

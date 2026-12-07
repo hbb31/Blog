@@ -1,4 +1,12 @@
 ---
+/**
+ * Post card, magazine style.
+ * - hero:    large image with the headline overlaid (home page lead story)
+ * - grid:    image on top, badge, title, excerpt, meta (listings, sections, related)
+ * - side:    small thumbnail beside the title (home page secondary stories)
+ * - compact: title and date only (sidebar)
+ * Posts in IMAGE_FIRST_CATEGORIES (Memes) show their whole image in grid cards.
+ */
 import { Picture } from 'astro:assets';
 import {
   formatDate,
@@ -6,60 +14,56 @@ import {
   readingMinutes,
   categoryUrl,
   getCategoryMap,
+  getCategoryTones,
   isImageFirst,
   type Post,
 } from '../lib/content';
 
 interface Props {
   post: Post;
-  variant?: 'default' | 'featured' | 'compact';
+  variant?: 'hero' | 'grid' | 'side' | 'compact';
   headingLevel?: 2 | 3;
   eager?: boolean;
 }
-const { post, variant = 'default', headingLevel = 2, eager = false } = Astro.props;
-const categoryMap = await getCategoryMap();
+const { post, variant = 'grid', headingLevel = 2, eager = false } = Astro.props;
+const [categoryMap, tones] = await Promise.all([getCategoryMap(), getCategoryTones()]);
 const cats = post.data.categories.map((c) => categoryMap.get(c.id)).filter((c) => c !== undefined);
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const url = postUrl(post);
-// Memes (and any IMAGE_FIRST_CATEGORIES) lead with a big image instead of a thumbnail.
-const imageFirst = variant === 'default' && isImageFirst(post) && post.data.coverImage !== undefined;
+const cover = post.data.coverImage;
+const imageFirst = variant === 'grid' && isImageFirst(post) && cover !== undefined;
+
+const image = {
+  hero: { widths: [480, 800, 1200, 1600], sizes: '(min-width: 76rem) 760px, (min-width: 60rem) 62vw, 100vw' },
+  grid: { widths: [320, 480, 640, 800], sizes: '(min-width: 76rem) 420px, (min-width: 40rem) 45vw, 100vw' },
+  side: { widths: [160, 320], sizes: '128px' },
+  compact: { widths: [160], sizes: '1px' },
+}[variant];
 ---
 
 <article class:list={['post-card', `post-card--${variant}`, { 'post-card--image': imageFirst }]}>
-  {imageFirst && post.data.coverImage && (
-    <a href={url} class="post-card__media post-card__media--image" tabindex="-1">
+  {variant !== 'compact' && cover && (
+    <a href={url} class="post-card__media" tabindex="-1" aria-hidden={imageFirst ? undefined : 'true'}>
       <Picture
-        src={post.data.coverImage}
-        alt={post.data.coverAlt ?? ''}
+        src={cover}
+        alt={imageFirst ? (post.data.coverAlt ?? '') : ''}
         formats={['avif', 'webp']}
-        quality={75}
-        widths={[360, 480, 640, 800, 1080]}
-        sizes="(min-width: 60rem) 760px, 100vw"
-        loading={eager ? 'eager' : 'lazy'}
-        fetchpriority={eager ? 'high' : undefined}
-      />
-    </a>
-  )}
-  {!imageFirst && variant !== 'compact' && post.data.coverImage && (
-    <a href={url} class="post-card__media" tabindex="-1" aria-hidden="true">
-      <Picture
-        src={post.data.coverImage}
-        alt=""
-        formats={['avif', 'webp']}
-        quality={70}
-        widths={variant === 'featured' ? [360, 480, 640, 800, 1200] : [320, 480, 640]}
-        sizes={variant === 'featured' ? '(min-width: 60rem) 760px, 100vw' : '(min-width: 40rem) 240px, 100vw'}
+        quality={imageFirst ? 75 : 70}
+        widths={image.widths}
+        sizes={image.sizes}
         loading={eager ? 'eager' : 'lazy'}
         fetchpriority={eager ? 'high' : undefined}
       />
     </a>
   )}
   <div class="post-card__body">
-    {variant !== 'compact' && (
+    {variant !== 'compact' && cats.length > 0 && (
       <ul class="post-card__cats" aria-label="Categories">
-        {cats.map((c) => (
+        {(variant === 'side' ? cats.slice(0, 1) : cats).map((c) => (
           <li>
-            <a href={categoryUrl(c.id)}>{c.data.name}</a>
+            <a class="badge" data-tone={tones.get(c.id)} href={categoryUrl(c.id)}>
+              {c.data.name}
+            </a>
           </li>
         ))}
       </ul>
@@ -68,121 +72,182 @@ const imageFirst = variant === 'default' && isImageFirst(post) && post.data.cove
       <a href={url}>{post.data.title}</a>
       {post.data.status === 'draft' && <span class="draft-badge">Draft</span>}
     </Heading>
-    {variant !== 'compact' && !imageFirst && <p class="post-card__excerpt">{post.data.excerpt}</p>}
+    {(variant === 'hero' || (variant === 'grid' && !imageFirst)) && (
+      <p class="post-card__excerpt">{post.data.excerpt}</p>
+    )}
     <p class="meta post-card__meta">
       <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
-      {variant !== 'compact' && !imageFirst && <span aria-hidden="true"> · </span>}
-      {variant !== 'compact' && !imageFirst && <span>{readingMinutes(post)} min read</span>}
+      {(variant === 'hero' || (variant === 'grid' && !imageFirst)) && (
+        <>
+          <span aria-hidden="true"> · </span>
+          <span>{readingMinutes(post)} min read</span>
+        </>
+      )}
     </p>
   </div>
 </article>
 
 <style>
   .post-card {
+    position: relative;
     display: grid;
-    gap: var(--space-4);
-  }
-
-  /* Image-first card (Memes): the picture is the post. */
-  .post-card--image {
     gap: var(--space-3);
+    align-content: start;
   }
 
-  .post-card__media--image {
+  .post-card__media {
     display: block;
-    background: var(--color-surface);
-    border: var(--hairline);
-    border-radius: var(--radius-md);
     overflow: hidden;
-    transition: transform var(--transition);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
   }
 
-  .post-card__media--image:hover {
-    transform: rotate(-0.6deg) scale(1.01);
-  }
-
-  .post-card--image .post-card__media--image img {
-    width: 100%;
-    max-height: 34rem;
-    object-fit: contain;
-    border-radius: 0;
-  }
-
-  .post-card--default {
-    padding-block: var(--space-5);
-    border-bottom: var(--hairline);
-  }
-
-  @media (min-width: 40rem) {
-    .post-card--default:not(.post-card--image):has(.post-card__media) {
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: var(--space-5);
-    }
-  }
-
-  .post-card:not(.post-card--image) .post-card__media img {
+  .post-card__media :global(img) {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border-radius: var(--radius-md);
+    transition: transform 300ms ease;
+  }
+
+  .post-card:hover .post-card__media :global(img) {
+    transform: scale(1.03);
   }
 
   .post-card__cats {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
+    gap: var(--space-2);
     list-style: none;
-    margin: 0 0 var(--space-2);
+    margin: 0;
     padding: 0;
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 600;
-  }
-
-  .post-card__cats a {
-    text-decoration: none;
   }
 
   .post-card__title {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    font-size: var(--text-xl);
     font-weight: var(--weight-display);
-  }
-
-  .post-card--featured .post-card__title {
-    font-size: var(--text-3xl);
-  }
-
-  .post-card--compact .post-card__title {
-    font-size: var(--text-base);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-size: var(--text-lg);
   }
 
   .post-card__title a {
     color: var(--color-text);
     text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 200ms ease;
   }
 
-  .post-card__title a:hover {
-    color: var(--color-accent);
-    text-decoration: underline;
+  .post-card__title a:hover,
+  .post-card__title a:focus-visible {
+    background-size: 100% 2px;
   }
 
   .post-card__excerpt {
-    font-family: var(--font-serif);
-    font-size: var(--text-lg);
+    margin: 0;
     color: var(--color-text-muted);
-    margin: var(--space-2) 0;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .post-card__meta {
     margin: 0;
+    font-size: var(--text-xs);
   }
 
-  .post-card--featured {
-    padding-bottom: var(--space-6);
-    border-bottom: var(--hairline);
+  /*
+   * Hero (lead story): a dark card with the image on top and the headline
+   * below it. Text never sits on the image, so covers with their own text
+   * stay readable and contrast is guaranteed.
+   */
+  .post-card--hero {
+    gap: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-footer-bg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .post-card--hero .post-card__media {
+    border-radius: 0;
+  }
+
+  .post-card--hero .post-card__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .post-card--hero .post-card__title {
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+  }
+
+  .post-card--hero .post-card__title a {
+    color: var(--color-footer-text);
+  }
+
+  .post-card--hero .post-card__excerpt {
+    font-size: var(--text-base);
+    max-width: 60ch;
+    color: var(--color-footer-muted);
+  }
+
+  .post-card--hero .post-card__meta {
+    color: var(--color-footer-muted);
+  }
+
+  .post-card--hero :focus-visible {
+    outline-color: var(--color-footer-link);
+  }
+
+  /* Side: small thumbnail beside the text. */
+  .post-card--side {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  .post-card--side .post-card__media :global(img) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .post-card--side .post-card__body {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .post-card--side .post-card__title {
+    font-size: var(--text-base);
+  }
+
+  /* Grid */
+  .post-card--grid .post-card__body {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  /* Image-first (Memes): show the whole picture, not a 16:9 crop. */
+  .post-card--image .post-card__media :global(img) {
+    aspect-ratio: auto;
+    max-height: 24rem;
+    object-fit: contain;
+  }
+
+  /* Compact (sidebar) */
+  .post-card--compact {
+    gap: var(--space-1);
+  }
+
+  .post-card--compact .post-card__title {
+    font-size: var(--text-base);
   }
 
   .draft-badge {
@@ -195,5 +260,12 @@ const imageFirst = variant === 'default' && isImageFirst(post) && post.data.cove
     border: 1px solid var(--color-error);
     color: var(--color-error);
     border-radius: var(--radius-pill);
+    background: var(--color-bg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-card:hover .post-card__media :global(img) {
+      transform: none;
+    }
   }
 </style>

@@ -50,6 +50,18 @@ const pairs: [string, string, number][] = [
   ['color-focus', 'color-bg', 3],
   ['color-input-border', 'color-bg', 3], // form field boundaries (WCAG 1.4.11)
   ['color-input-border', 'color-surface', 3],
+  // Magazine chrome (same in both themes)
+  ['color-topbar-text', 'color-topbar-bg', 4.5],
+  ['color-topbar-muted', 'color-topbar-bg', 4.5],
+  ['color-footer-text', 'color-footer-bg', 4.5],
+  ['color-footer-muted', 'color-footer-bg', 4.5],
+  ['color-footer-link', 'color-footer-bg', 4.5],
+  ['color-badge-text', 'color-cat-1', 4.5],
+  ['color-badge-text', 'color-cat-2', 4.5],
+  ['color-badge-text', 'color-cat-3', 4.5],
+  ['color-badge-text', 'color-cat-4', 4.5],
+  ['color-badge-text', 'color-cat-5', 4.5],
+  ['color-badge-text', 'color-cat-6', 4.5],
 ];
 
 // Shiki theme comment colours (github-*-high-contrast), not tokens but rendered on --color-code-bg.

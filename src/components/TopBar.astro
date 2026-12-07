@@ -1,0 +1,138 @@
+---
+/**
+ * Slim news-style bar above the header: today's date, trending topics (the
+ * most-used tags) and social links. The date is filled in by the browser so a
+ * static build never shows a stale day; without JS it simply isn't shown.
+ */
+import { getSettings, getTags, tagUrl } from '../lib/content';
+const [settings, tags] = await Promise.all([getSettings(), getTags()]);
+const trending = tags.slice(0, 4);
+---
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <p class="topbar__date" data-today hidden></p>
+    {trending.length > 0 && (
+      <nav class="topbar__trending" aria-label="Trending topics">
+        <span class="topbar__label">Trending</span>
+        <ul>
+          {trending.map((t) => (
+            <li>
+              <a href={tagUrl(t.tag)}>#{t.tag}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    {settings.socialLinks.length > 0 && (
+      <ul class="topbar__social" aria-label="Social profiles">
+        {settings.socialLinks.map((s) => (
+          <li>
+            <a href={s.url} rel="me noopener">
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</div>
+
+<style>
+  .topbar {
+    background: var(--color-topbar-bg);
+    color: var(--color-topbar-text);
+    font-size: var(--text-xs);
+  }
+
+  .topbar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    min-height: 2.5rem;
+    padding-block: var(--space-1);
+  }
+
+  .topbar p {
+    margin: 0;
+  }
+
+  .topbar__date {
+    font-weight: 600;
+  }
+
+  .topbar__trending {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar__label {
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-highlight);
+    color: #1f1d1a;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.68rem;
+  }
+
+  .topbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .topbar a {
+    color: var(--color-topbar-muted);
+    text-decoration: none;
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+
+  .topbar a:hover,
+  .topbar a:focus-visible {
+    color: var(--color-topbar-text);
+    text-decoration: underline;
+  }
+
+  .topbar :focus-visible {
+    outline-color: var(--color-highlight);
+  }
+
+  /* Phones: one tidy line with the label and two topics. */
+  @media (max-width: 47.99rem) {
+    .topbar__social,
+    .topbar__date {
+      display: none !important;
+    }
+
+    .topbar__trending ul {
+      flex-wrap: nowrap;
+    }
+
+    .topbar__trending li:nth-child(n + 3) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-today]');
+  if (el) {
+    el.textContent = new Date().toLocaleDateString('en-GB', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+    el.hidden = false;
+  }
+</script>
