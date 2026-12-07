@@ -42,3 +42,14 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Replaced articles: keep old links working.
+[[redirects]]
+  from = "/blog/the-quiet-case-for-boring-technology/"
+  to = "/blog/10-best-github-ai-repos/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/the-quiet-case-for-boring-technology"
+  to = "/blog/10-best-github-ai-repos/"
+  status = 301

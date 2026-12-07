@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 // The production URL comes from Site settings in the CMS.
 const SITE = new URL(JSON.parse(readFileSync('src/content/singletons/settings.json', 'utf8')).siteUrl).origin;
 
-const POST = '/blog/the-quiet-case-for-boring-technology/';
+const POST = '/blog/10-best-github-ai-repos/';
 
 test('drafts are excluded from production output', async ({ page, request }) => {
   expect((await request.get('/blog/sample-draft-post/')).status()).toBe(404);
@@ -72,7 +72,7 @@ test('post page has SEO metadata and JSON-LD', async ({ page }) => {
   expect(ogImage?.startsWith(`${SITE}/_astro/`)).toBe(true);
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
   expect(ld['@type']).toBe('Article');
-  expect(ld.headline).toBe('The quiet case for boring technology');
+  expect(ld.headline).toBe('The 10 best AI repos on GitHub right now');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
 

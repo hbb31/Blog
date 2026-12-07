@@ -15,14 +15,7 @@ const svg = (w, h, a, b, label) => `
 </svg>`;
 
 const images = [
-  [
-    'src/assets/images/posts/the-quiet-case-for-boring-technology/coverImage.jpg',
-    1600,
-    900,
-    '#3d5a5b',
-    '#9db4a8',
-    'PLACEHOLDER cover',
-  ],
+  [1600, 900, '#3d5a5b', '#9db4a8', 'PLACEHOLDER cover'],
   [
     'src/assets/images/posts/deep-work-without-the-hustle/coverImage.jpg',
     1600,
@@ -40,14 +33,7 @@ const images = [
     '#9aa3c0',
     'PLACEHOLDER cover',
   ],
-  [
-    'src/assets/images/posts/the-quiet-case-for-boring-technology/diagram.jpg',
-    1400,
-    700,
-    '#2f3e46',
-    '#84a98c',
-    'PLACEHOLDER figure',
-  ],
+  [1400, 700, '#2f3e46', '#84a98c', 'PLACEHOLDER figure'],
   [
     'src/assets/images/posts/games-i-keep-coming-back-to/coverImage.jpg',
     1600,

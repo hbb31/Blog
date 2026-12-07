@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 test('search finds posts by words in the body text', async ({ page }) => {
-  // "rsync" only appears inside a code block in the body of one post.
-  await page.goto('/search/?q=rsync');
-  await expect(page.locator('.pagefind-ui__result-link').first()).toHaveText('The quiet case for boring technology');
+  // "PagedAttention" only appears in the body text of one post.
+  await page.goto('/search/?q=PagedAttention');
+  await expect(page.locator('.pagefind-ui__result-link').first()).toHaveText(
+    'The 10 best AI repos on GitHub right now',
+  );
 });
 
 test('header search submits to the search page and prefills the query', async ({ page }) => {
@@ -16,8 +18,14 @@ test('header search submits to the search page and prefills the query', async ({
 });
 
 test('search never returns drafts', async ({ page }) => {
-  await page.goto('/search/?q=DRAFTSECRETWORD');
-  await expect(page.locator('.pagefind-ui__message')).toContainText('No results');
+  // Pagefind falls back to loose matches for unknown words, so check the draft
+  // itself never appears rather than expecting zero results.
+  for (const q of ['DRAFTSECRETWORD', 'Sample draft post']) {
+    await page.goto(`/search/?q=${encodeURIComponent(q)}`);
+    await expect(page.locator('.pagefind-ui__message')).toBeVisible();
+    await expect(page.locator('.pagefind-ui__result-link', { hasText: 'Sample draft post' })).toHaveCount(0);
+    await expect(page.locator('a[href*="sample-draft-post"]')).toHaveCount(0);
+  }
 });
 
 test('search offers a category filter', async ({ page }) => {
