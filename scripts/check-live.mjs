@@ -56,6 +56,22 @@ check(
   `CMS GitHub login redirects to GitHub (HTTP ${login.status})`,
 );
 
+// Other addresses for the site must permanently redirect to the canonical domain.
+const aliases = ['https://hbb31.netlify.app/', `https://www.${new URL(site).host}/`];
+for (const alias of aliases) {
+  if (new URL(alias).host === new URL(site).host) continue;
+  try {
+    const res = await fetch(alias, { redirect: 'manual', signal: AbortSignal.timeout(20_000) });
+    const location = res.headers.get('location') || '';
+    check(
+      res.status === 301 && location.replace(/\/$/, '').startsWith(site),
+      `${alias} redirects to ${site} (HTTP ${res.status}${location ? ` → ${location}` : ''})`,
+    );
+  } catch (error) {
+    check(false, `${alias} is reachable (${error.cause?.code ?? error.message})`);
+  }
+}
+
 const headers = home.headers;
 check(!!headers.get('content-security-policy'), 'security headers are set');
 
