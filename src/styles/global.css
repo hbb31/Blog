@@ -225,3 +225,13 @@ select {
   font-size: var(--text-xs);
   min-height: 32px;
 }
+
+/* Non-production builds only (see previewLabel in src/lib/env.ts). Not sticky: it scrolls away. */
+.preview-strip {
+  margin: 0;
+  padding: var(--space-2) var(--gutter);
+  background: var(--color-highlight);
+  color: #1f1d1a;
+  font-size: var(--text-xs);
+  text-align: center;
+}

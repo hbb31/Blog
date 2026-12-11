@@ -29,6 +29,8 @@ export default tseslint.config(
         localStorage: 'readonly',
         setTimeout: 'readonly',
         fetch: 'readonly',
+        AbortSignal: 'readonly',
+        Headers: 'readonly',
         Buffer: 'readonly',
         __dirname: 'readonly',
       },

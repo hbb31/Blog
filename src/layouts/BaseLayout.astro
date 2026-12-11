@@ -8,6 +8,7 @@ import '../styles/print.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { previewLabel } from '../lib/env';
 // Preload the two fonts used above the fold so text doesn't re-flow when they swap in.
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
@@ -43,6 +44,12 @@ const seo = Astro.props;
     <a class="skip-link" href="#main">
       Skip to content
     </a>
+    {previewLabel && (
+      <p class="preview-strip" data-preview-strip>
+        <strong>Preview build</strong>, not the live site ({previewLabel}). Drafts may be visible and search engines are
+        blocked.
+      </p>
+    )}
     <Header />
     <main id="main" tabindex="-1">
       <slot />
