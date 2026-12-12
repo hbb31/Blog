@@ -2,7 +2,7 @@
 // a preview published to production by mistake, search engines blocked,
 // drafts leaking, key pages or the CMS down.
 // Run: npm run check:live   (SITE_URL overrides the URL from Site settings)
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const settings = JSON.parse(readFileSync(new URL('../src/content/singletons/settings.json', import.meta.url), 'utf8'));
 const site = (process.env.SITE_URL || settings.siteUrl).replace(/\/$/, '');
@@ -38,10 +38,26 @@ check(/Sitemap:\s*https?:\/\//.test(robots.body), 'robots.txt links the sitemap'
 const sitemap = await get('/sitemap-0.xml');
 const urls = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 check(sitemap.status === 200 && urls.length > 0, `sitemap lists pages (${urls.length})`);
-check(!urls.some((u) => u.includes('sample-draft-post')), 'sitemap contains no draft posts');
-
-const draft = await get('/blog/sample-draft-post/');
-check(draft.status === 404, `draft post is not published (HTTP ${draft.status})`);
+// Compare with the posts in the repo: every published post is live, no draft is.
+const postsDir = new URL('../src/content/posts/', import.meta.url);
+const repoPosts = readdirSync(postsDir)
+  .filter((f) => /\.mdx?$/.test(f))
+  .map((f) => ({
+    slug: f.replace(/\.mdx?$/, ''),
+    draft: /^status:\s*['"]?draft/m.test(readFileSync(new URL(f, postsDir), 'utf8')),
+  }));
+const livePosts = new Set(urls.map((u) => u.match(/\/blog\/(?!category\/|tag\/)([^/]+)\/$/)?.[1]).filter(Boolean));
+const missing = repoPosts.filter((p) => !p.draft && !livePosts.has(p.slug)).map((p) => p.slug);
+check(
+  missing.length === 0,
+  `every published post is in the sitemap${missing.length ? ` (missing: ${missing.join(', ')})` : ''}`,
+);
+const drafts = repoPosts.filter((p) => p.draft);
+check(!drafts.some((d) => livePosts.has(d.slug)), `sitemap contains no draft posts (${drafts.length} in progress)`);
+for (const d of drafts) {
+  const r = await get(`/blog/${d.slug}/`);
+  check(r.status === 404, `draft "${d.slug}" is not published (HTTP ${r.status})`);
+}
 
 for (const path of ['/blog/', '/search/', '/contact/', '/rss.xml', '/pagefind/pagefind-ui.js']) {
   const r = await get(path);

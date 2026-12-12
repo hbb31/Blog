@@ -6,13 +6,13 @@ const pages = [
   '/blog/',
   '/blog/category/information-technology/',
   '/blog/category/memes/',
-  '/blog/meme-of-the-week/',
-  '/blog/tag/habits/',
+  '/blog/ramageddon-making-laptops-last-longer/',
+  '/blog/tag/self-hosting/',
   '/blog/10-best-github-ai-repos/',
   '/blog/gta-6-reviews-what-the-critics-say/',
   '/about/',
   '/contact/',
-  '/search/?q=focus',
+  '/search/?q=GitHub',
   '/404.html',
 ];
 

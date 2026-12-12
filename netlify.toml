@@ -72,3 +72,30 @@
   to = "https://randos.fyi/:splat"
   status = 301
   force = true
+
+# Removed placeholder posts: send old links to the blog index.
+
+[[redirects]]
+  from = "/blog/a-slower-kitchen"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/deep-work-without-the-hustle"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/notes-on-writing-every-day"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/meme-of-the-week"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/sample-draft-post"
+  to = "/blog/"
+  status = 301
