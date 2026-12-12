@@ -1,0 +1,82 @@
+---
+title: "RAMageddon: making laptops last longer when new ones cost a fortune"
+excerpt: "Memory shortages are pushing laptop prices up fast. How to get more years from the laptops you have, spot who really needs an upgrade, and refurbish the rest."
+status: draft
+publishedAt: 2026-12-12
+categories:
+  - information-technology
+tags:
+  - "hardware"
+  - "laptops"
+  - "it-lifecycle"
+  - "memory-prices"
+  - "windows-10"
+featured: false
+coverImage: ../../assets/images/posts/ramageddon-making-laptops-last-longer/coverImage.jpg
+coverAlt: "Cover graphic reading \"RAMageddon: Make your laptop last longer\" with a laptop showing a rising bar chart and a memory stick with a +18.3% price tag"
+---
+
+If you've priced a new laptop lately, you've probably done a double take. Memory chips, the RAM and storage inside every laptop, have become some of the most fought-over components in tech, and the bill is landing on everyone who buys a computer.
+
+The forecasts are blunt. [IDC expects average PC selling prices to rise 18.3% in 2026](https://www.idc.com/?p=4607), and [Gartner expects businesses to keep their PCs about 15% longer](https://www.gartner.com/en/newsroom/press-releases/2026-02-26-gartner-says-surging-memory-costs-will-reduce-global-pc-and-smartphone-shipments-in-2026) by the end of the year (20% longer for consumers). So this year, the best-value laptop is usually the one you already own. Here's how to get more years out of it, whether you look after one machine or a few thousand.
+
+## Why laptops suddenly cost more
+
+The short version: AI. Data centers are buying enormous amounts of high-bandwidth memory for AI servers, and making it uses factory capacity that would otherwise produce the ordinary memory in laptops. [TrendForce forecast in February](https://www.theregister.com/2026/02/02/dram_prices_expected_to_double/) that contract prices for that ordinary memory would jump 90% to 95% in the first quarter of 2026 alone.
+
+The knock-on effect is large. Gartner expects combined DRAM and SSD prices to rise about 130% by the end of 2026. HP has said memory now makes up [about 35% of what it costs to build a PC](https://www.theregister.com/2026/02/26/memory_price_hikes/), up from 15% to 18% a quarter earlier. And IDC [doesn't expect meaningful relief before the end of 2027](https://www.idc.com/resource-center/blog/pc-market-enters-volatile-territory-as-memory-shortage-persists-through-2027/).
+
+![Bar chart of 2026 forecasts versus 2025: DRAM and SSD prices up about 130% (Gartner), PC average selling prices up 18.3% (IDC), PC prices up about 17% (Gartner)](../../assets/images/posts/ramageddon-making-laptops-last-longer/price-chart.png "Forecasts from Gartner (February 2026) and IDC. Not final figures.")
+
+## Find out what's actually slow
+
+Before you spend anything, find the real bottleneck. A laptop that "feels slow" is often fine on paper and just overloaded.
+
+- **Memory pressure.** On Windows, open Task Manager, go to Performance, then Memory. If it sits above 85% during normal work, you're short of RAM or running too much. On a Mac, check the Memory Pressure graph in Activity Monitor: green is fine, yellow and red are not.
+- **Startup apps.** Turn off everything you don't need at sign-in (Task Manager, Startup apps on Windows; System Settings, General, Login Items on a Mac).
+- **Browser tabs.** 30 open tabs can use more memory than your actual work. Turn on your browser's memory saver or tab sleeping feature.
+- **Storage.** Keep at least 15% to 20% of the drive free. A nearly full SSD slows down noticeably.
+- **Battery health.** On Windows, run `powercfg /batteryreport` in a terminal and compare full charge capacity with design capacity. On a Mac, look under System Settings, Battery.
+
+## Cheap fixes that buy years
+
+Most aging laptops need one or two of these, not a replacement.
+
+1. **A clean start.** Uninstall what you don't use, remove preinstalled trial software, or back up and reinstall the operating system. It's free and often the biggest single improvement.
+2. **A new battery.** A worn battery is the most common reason people give up on a laptop that's otherwise fine. A replacement usually costs a small fraction of a new machine.
+3. **More RAM, if you can.** Check whether your memory is in removable slots or soldered to the board (the manufacturer's spec sheet or service manual will say). If it's socketed, going from 8GB to 16GB can transform an older laptop. Prices are high, so check refurbished modules from reputable sellers too.
+4. **Dust and heat.** Clogged fans make a laptop throttle itself. Cleaning the vents, and on older machines replacing the thermal paste, can bring back lost speed.
+5. **A lighter operating system.** For older hardware that can't run Windows 11, a lightweight Linux distribution or ChromeOS Flex can turn it into a perfectly good machine for browsing, email and documents.
+
+## For IT managers: upgrade by need, not by age
+
+A fixed three- or four-year refresh cycle made sense when laptops were cheap. Now it means spending money on people who don't need a new device. Replace by need instead.
+
+![Decision guide with four cards: keep it, fix it, refurbish it, replace it, each with the signs that point to that choice](../../assets/images/posts/ramageddon-making-laptops-last-longer/triage.png)
+
+- **Use the data you already have.** Your endpoint management tools can report memory pressure, crash rates, boot times and battery wear. Rank devices by those, not by purchase date.
+- **Match devices to roles.** Developers, analysts and designers working with large files feel slow hardware every day. Staff who mostly use email and a browser often won't notice a four-year-old laptop at all.
+- **Cascade devices.** Give new machines to the people who need the power, then pass their old ones, wiped and refreshed, to lighter users.
+- **Don't let security slip.** Gartner points out that older PCs kept in service for longer widen the security risk. Keep firmware and drivers updated, and plan for Windows 10: free security updates for consumers now [run to 12 October 2027](https://www.bleepingcomputer.com/news/microsoft/microsoft-quietly-extends-free-windows-10-esu-support-to-october-2027/), while businesses pay [$61 per device for the first year, doubling each year](https://www.techrepublic.com/article/news-windows-10-esu-cheat-sheet/), and coverage is cumulative, so signing up late means paying for the years you missed. That cost belongs in your keep-or-replace math.
+
+## Refurbish, don't recycle (yet)
+
+Retired laptops are now worth more than they used to be. Before you send them to recycling, see whether they can work as a refurbished pool.
+
+- Wipe them properly, following a recognized standard such as NIST SP 800-88, and keep a record for each device.
+- Fit a fresh battery and, where possible, a RAM or SSD upgrade from units that are beyond saving.
+- Use them as loaners, spares, kiosk machines or devices for new starters in light roles.
+- If you buy refurbished, choose sellers who state the battery health and offer a warranty of at least a year.
+
+## When replacing really is the right call
+
+Stretching hardware has limits. Replace a laptop when:
+
+- the battery is swelling (stop using it and get it serviced);
+- it can't run a supported operating system and its paid security updates have run out;
+- it has soldered memory that's too small for the person's job; or
+- the repair would cost more than about half the price of a suitable replacement.
+
+## The bottom line
+
+RAMageddon isn't going away this year, so treat every laptop as an asset to manage, not a consumable. Measure what's really slow, fix the cheap things first, give new machines only to the people who need them, and refurbish the rest. You'll spend less, waste less and still keep everyone productive.
