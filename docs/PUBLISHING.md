@@ -101,3 +101,20 @@ To keep editing locally against files on disk, set `PUBLIC_KEYSTATIC_STORAGE=loc
 8. **Undo**: revert the merge commit on GitHub, or roll back to the previous deploy in Netlify (**Deploys → … → Publish deploy**).
 
 Pages, categories, the author profile and site settings work exactly the same way: edit on a branch, preview, merge.
+
+---
+
+## If the live check fails
+
+A GitHub Action (**Live site check**) tests the production site every day and five minutes after each merge to `main`. GitHub emails you if it fails. You can also run it yourself with `npm run check:live`.
+
+The most likely cause is a **preview published to production by hand**: someone clicked **Publish deploy** on a deploy preview or branch deploy in Netlify. The live site then has a yellow "Preview build" strip, is hidden from search engines, and Netlify stops publishing new merges ("auto publishing" is locked).
+
+To fix it:
+
+1. Netlify → **Deploys**. If you see **Auto publishing is locked**, click **Start auto publishing** (or **Unlock**).
+2. Check **Project configuration → Build & deploy → Branches and deploy contexts**: the **Production branch** must be `main`.
+3. **Deploys → Trigger deploy → Deploy project** to publish the latest `main`.
+4. Re-run the check: GitHub → **Actions → Live site check → Run workflow**, or `npm run check:live`.
+
+Never use **Publish deploy** on a preview to make something live. Merge its pull request instead.

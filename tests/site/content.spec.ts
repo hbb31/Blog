@@ -74,6 +74,8 @@ test('post page has SEO metadata and JSON-LD', async ({ page }) => {
   expect(ld['@type']).toBe('Article');
   expect(ld.headline).toBe('The 10 best AI repos on GitHub right now');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  // Production builds never carry the "Preview build" strip.
+  await expect(page.locator('[data-preview-strip]')).toHaveCount(0);
 });
 
 test('post page shows reading time, TOC, footnotes and related posts', async ({ page }) => {

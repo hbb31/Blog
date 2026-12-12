@@ -63,3 +63,12 @@
   from = "/blog/games-i-keep-coming-back-to"
   to = "/blog/gta-6-reviews-what-the-critics-say/"
   status = 301
+
+# Primary domain: send the old Netlify address to randos.fyi so there is one
+# canonical site. Only this exact host matches; deploy previews and cms-*
+# branch deploys (e.g. deploy-preview-5--hbb31.netlify.app) are unaffected.
+[[redirects]]
+  from = "https://hbb31.netlify.app/*"
+  to = "https://randos.fyi/:splat"
+  status = 301
+  force = true
