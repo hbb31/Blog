@@ -23,7 +23,7 @@ test('every post has categories, author bio, share buttons and newsletter', asyn
   expect(posts.length).toBeGreaterThanOrEqual(4);
   for (const path of posts) {
     await page.goto(path);
-    await expect(page.locator('.post__cats .chip').first()).toBeVisible();
+    await expect(page.locator('.post__cats .badge').first()).toBeVisible();
     await expect(page.locator('.post .author--box')).toBeVisible();
     await expect(page.locator('.post .share')).toBeVisible();
     await expect(page.locator('.post .newsletter--large form')).toBeVisible();
@@ -118,14 +118,25 @@ test('contact form shows a success message when submitted', async ({ page }) => 
 
 test('memes use the image-first layout with meaningful alt text', async ({ page }) => {
   await page.goto('/blog/category/memes/');
-  await expect(page.locator('.post-list--grid')).toBeVisible();
-  const card = page.locator('.post-card--image').first();
+  const card = page.locator('.post-list .post-card--image').first();
+  await expect(card).toBeVisible();
   await expect(card.locator('img')).toHaveAttribute('alt', /meme/i);
   await expect(card.locator('.post-card__excerpt')).toHaveCount(0);
-  // Other categories keep the classic list with excerpts.
+  // Other categories use regular grid cards with excerpts.
   await page.goto('/blog/category/information-technology/');
-  await expect(page.locator('.post-list--grid')).toHaveCount(0);
-  await expect(page.locator('.post-card__excerpt').first()).toBeVisible();
+  await expect(page.locator('.post-list .post-card--image')).toHaveCount(0);
+  await expect(page.locator('.post-list .post-card__excerpt').first()).toBeVisible();
+});
+
+test('home page has the magazine layout', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero .post-card--hero')).toHaveCount(1);
+  await expect(page.locator('.hero .post-card--side').first()).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Trending topics' })).toBeVisible();
+  // Each category with posts gets a section with a "View all" link to its archive.
+  for (const id of ['information-technology', 'games', 'memes', 'random']) {
+    await expect(page.locator(`section a.section-head__more[href="/blog/category/${id}/"]`)).toBeVisible();
+  }
 });
 
 test('wordmark shows the site title and links home', async ({ page }) => {

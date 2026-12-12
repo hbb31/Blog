@@ -1,64 +1,176 @@
 ---
+/**
+ * Magazine-style home page:
+ * "Just in" strip → hero (lead story + three side stories) → latest grid →
+ * one section per category, with the sidebar beside the lower part.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Sidebar from '../components/Sidebar.astro';
 import PostCard from '../components/PostCard.astro';
-import { getPosts, getSettings } from '../lib/content';
+import PostList from '../components/PostList.astro';
+import { categoryUrl, getCategories, getCategoryTones, getPosts, getSettings, postUrl } from '../lib/content';
 
-const [posts, settings] = await Promise.all([getPosts(), getSettings()]);
-const featured = posts.find((p) => p.data.featured) ?? posts[0];
-const latest = posts.filter((p) => p !== featured).slice(0, 6);
+const [posts, settings, categories, tones] = await Promise.all([
+  getPosts(),
+  getSettings(),
+  getCategories(),
+  getCategoryTones(),
+]);
+const lead = posts.find((p) => p.data.featured) ?? posts[0];
+const others = posts.filter((p) => p !== lead);
+const side = others.slice(0, 3);
+const latest = others.slice(3, 7);
+const newest = posts[0];
+const sections = categories
+  .map((category) => ({
+    category,
+    posts: posts.filter((p) => p.data.categories.some((c) => c.id === category.id)).slice(0, 2),
+  }))
+  .filter((s) => s.posts.length > 0);
 ---
 
 <BaseLayout>
-  <div class="container with-sidebar">
-    <div>
-      <h1 class="visually-hidden">{settings.title}</h1>
-      {settings.tagline && <p class="page-intro home-tagline">{settings.tagline}</p>}
-      {featured && (
-        <section aria-labelledby="featured-heading">
-          <h2 id="featured-heading" class="section-label">
-            Featured
-          </h2>
-          <PostCard post={featured} variant="featured" headingLevel={3} eager />
+  <div class="container home-top">
+    <h1 class="visually-hidden">
+      {settings.title}
+      {settings.tagline ? `: ${settings.tagline}` : ''}
+    </h1>
+
+    {newest && (
+      <p class="just-in">
+        <span class="just-in__label">Just in</span>
+        <a href={postUrl(newest)}>{newest.data.title}</a>
+      </p>
+    )}
+
+    {lead && (
+      <section class="hero" aria-labelledby="top-stories-heading">
+        <h2 id="top-stories-heading" class="visually-hidden">
+          Top stories
+        </h2>
+        <div class="hero__lead">
+          <PostCard post={lead} variant="hero" headingLevel={3} eager />
+        </div>
+        {side.length > 0 && (
+          <div class="hero__side">
+            {side.map((post) => (
+              <PostCard post={post} variant="side" headingLevel={3} />
+            ))}
+          </div>
+        )}
+      </section>
+    )}
+  </div>
+
+  <div class="container with-sidebar home-main">
+    <div class="home-sections">
+      {latest.length > 0 && (
+        <section aria-labelledby="latest-heading">
+          <div class="section-head">
+            <h2 id="latest-heading" class="section-head__title">
+              Latest stories
+            </h2>
+            <a class="section-head__more" href="/blog/">
+              View all →
+            </a>
+          </div>
+          <PostList posts={latest} headingLevel={3} />
         </section>
       )}
-      <section aria-labelledby="latest-heading" class="latest">
-        <h2 id="latest-heading" class="section-label">
-          Latest posts
-        </h2>
-        {latest.map((post) => (
-          <PostCard post={post} headingLevel={3} />
-        ))}
-        <p class="more">
-          <a class="button button--ghost" href="/blog/">
-            More posts →
-          </a>
-        </p>
-      </section>
+
+      {sections.map(({ category, posts: catPosts }) => (
+        <section
+          aria-labelledby={`cat-${category.id}-heading`}
+          style={`--section-tone: var(--color-cat-${tones.get(category.id) ?? 1})`}
+        >
+          <div class="section-head">
+            <h2 id={`cat-${category.id}-heading`} class="section-head__title">
+              {category.data.name}
+            </h2>
+            <a class="section-head__more" href={categoryUrl(category.id)}>
+              View all<span class="visually-hidden"> {category.data.name} posts</span> →
+            </a>
+          </div>
+          <PostList posts={catPosts} headingLevel={3} />
+        </section>
+      ))}
     </div>
     <Sidebar />
   </div>
 </BaseLayout>
 
 <style>
-  .home-tagline {
-    margin-bottom: var(--space-6);
+  .home-top {
+    padding-top: var(--space-5);
   }
 
-  .section-label {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-text-muted);
+  .just-in {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-5);
+    padding: var(--space-2) var(--space-3);
+    border: var(--hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
     font-weight: 600;
-    margin-bottom: var(--space-4);
   }
 
-  .latest {
-    margin-top: var(--space-7);
+  .just-in__label {
+    flex: none;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 
-  .more {
-    margin-top: var(--space-6);
+  .just-in a {
+    color: var(--color-text);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .just-in a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .hero {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .hero__side {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .hero__side > :global(* + *) {
+    padding-top: var(--space-4);
+    border-top: var(--hairline);
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    }
+  }
+
+  .home-main {
+    padding-top: var(--space-7);
+  }
+
+  .home-sections {
+    display: grid;
+    gap: var(--space-8);
+    align-content: start;
   }
 </style>

@@ -29,7 +29,7 @@
 
 ## Do
 
-- Design: serif for article body text, chunky sans (`--font-display`) for headings and the wordmark, violet accent, yellow highlight (decorative only).
+- Design: magazine layout (top bar, hero + side stories, category sections, numbered Latest list, dark footer). Category badge colours come from category order (`getCategoryTones`, `--color-cat-N`). Serif for article body text, chunky sans (`--font-display`) for headings and the wordmark, violet accent, yellow highlight (decorative only).
 - Put colours, spacing and fonts in `src/styles/tokens.css` only; run `check:contrast` after changing colours.
 - Keep JS to small vanilla `<script>`s (dropdown, menu, share, theme, search, contact). No client framework on public pages.
 - Filters and navigation must work without JS (real links).
