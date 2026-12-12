@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { categoriesWithPosts, drafts, published } from './posts';
 
 // The production URL comes from Site settings in the CMS.
 const SITE = new URL(JSON.parse(readFileSync('src/content/singletons/settings.json', 'utf8')).siteUrl).origin;
@@ -7,20 +8,25 @@ const SITE = new URL(JSON.parse(readFileSync('src/content/singletons/settings.js
 const POST = '/blog/10-best-github-ai-repos/';
 
 test('drafts are excluded from production output', async ({ page, request }) => {
-  expect((await request.get('/blog/sample-draft-post/')).status()).toBe(404);
-  await page.goto('/blog/');
-  await expect(page.getByText('Sample draft post')).toHaveCount(0);
   const rss = await (await request.get('/rss.xml')).text();
-  expect(rss).not.toContain('sample-draft-post');
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
-  expect(sitemap).not.toContain('sample-draft-post');
-  expect((await request.get('/blog/tag/draft-only-tag/')).status()).toBe(404);
+  // Exactly the published posts are built and listed: no more, no less.
+  const builtPosts = [...sitemap.matchAll(/\/blog\/(?!category\/|tag\/)([^/<]+)\/<\/loc>/g)].map((m) => m[1]).sort();
+  expect(builtPosts).toEqual(published.map((p) => p.slug).sort());
+  // Any drafts in progress never appear anywhere.
+  await page.goto('/blog/');
+  for (const draft of drafts) {
+    expect((await request.get(`/blog/${draft.slug}/`)).status()).toBe(404);
+    await expect(page.getByText(draft.title, { exact: true })).toHaveCount(0);
+    expect(rss).not.toContain(draft.slug);
+    expect(sitemap).not.toContain(draft.slug);
+  }
 });
 
 test('every post has categories, author bio, share buttons and newsletter', async ({ page }) => {
   const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
   const posts = [...sitemap.matchAll(/<loc>[^<]*?(\/blog\/(?!category|tag)[^/<]+\/)<\/loc>/g)].map((m) => m[1]!);
-  expect(posts.length).toBeGreaterThanOrEqual(4);
+  expect(posts.length).toBe(published.length);
   for (const path of posts) {
     await page.goto(path);
     await expect(page.locator('.post__cats .badge').first()).toBeVisible();
@@ -84,7 +90,7 @@ test('post page shows reading time, TOC, footnotes and related posts', async ({ 
   await expect(page.locator('details.toc')).toBeAttached();
   await expect(page.locator('[data-footnotes]')).toBeAttached();
   await expect(page.locator('figure figcaption').first()).toBeVisible();
-  await expect(page.locator('.related .post-card')).toHaveCount(3);
+  await expect(page.locator('.related .post-card')).toHaveCount(Math.min(3, published.length - 1));
 });
 
 test('newsletter and contact forms render', async ({ page }) => {
@@ -117,10 +123,11 @@ test('contact form shows a success message when submitted', async ({ page }) => 
 });
 
 test('memes use the image-first layout with meaningful alt text', async ({ page }) => {
+  test.skip(!categoriesWithPosts.includes('memes'), 'No Memes posts yet');
   await page.goto('/blog/category/memes/');
   const card = page.locator('.post-list .post-card--image').first();
   await expect(card).toBeVisible();
-  await expect(card.locator('img')).toHaveAttribute('alt', /meme/i);
+  await expect(card.locator('img')).toHaveAttribute('alt', /.+/);
   await expect(card.locator('.post-card__excerpt')).toHaveCount(0);
   // Other categories use regular grid cards with excerpts.
   await page.goto('/blog/category/information-technology/');
@@ -138,10 +145,13 @@ test('home page has the magazine layout', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero .post-card--side').first()).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Trending topics' })).toBeVisible();
-  // Each category with posts gets a section with a "View all" link to its archive.
-  for (const id of ['information-technology', 'games', 'memes', 'random']) {
+  // Each category with posts gets a section with a "View all" link to its archive; empty ones are skipped.
+  for (const id of categoriesWithPosts) {
     await expect(page.locator(`section a.section-head__more[href="/blog/category/${id}/"]`)).toBeVisible();
   }
+  await expect(page.locator('section a.section-head__more[href^="/blog/category/"]')).toHaveCount(
+    categoriesWithPosts.length,
+  );
 });
 
 test('wordmark shows the site title and links home', async ({ page }) => {

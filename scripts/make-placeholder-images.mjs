@@ -16,25 +16,7 @@ const svg = (w, h, a, b, label) => `
 
 const images = [
   [1600, 900, '#3d5a5b', '#9db4a8', 'PLACEHOLDER cover'],
-  [
-    'src/assets/images/posts/deep-work-without-the-hustle/coverImage.jpg',
-    1600,
-    900,
-    '#6b4f3a',
-    '#c9a68a',
-    'PLACEHOLDER cover',
-  ],
-  ['src/assets/images/posts/a-slower-kitchen/coverImage.jpg', 1600, 900, '#5b5340', '#b7ab86', 'PLACEHOLDER cover'],
-  [
-    'src/assets/images/posts/notes-on-writing-every-day/coverImage.jpg',
-    1600,
-    900,
-    '#40465b',
-    '#9aa3c0',
-    'PLACEHOLDER cover',
-  ],
   [1400, 700, '#2f3e46', '#84a98c', 'PLACEHOLDER figure'],
-  ['src/assets/images/posts/meme-of-the-week/coverImage.jpg', 1080, 1080, '#ff5c39', '#ffc53d', 'PLACEHOLDER meme'],
   ['src/assets/images/author/photo.jpg', 600, 600, '#7a6a58', '#d6c6ad', 'PLACEHOLDER'],
   ['src/assets/images/site/defaultOgImage.jpg', 1200, 630, '#33413e', '#a3b5a6', 'PLACEHOLDER site image'],
 ];
