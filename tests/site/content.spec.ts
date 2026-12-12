@@ -131,6 +131,11 @@ test('memes use the image-first layout with meaningful alt text', async ({ page 
 test('home page has the magazine layout', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero .post-card--hero')).toHaveCount(1);
+  // The big banner is always the newest post (the first card on /blog/, which is newest first).
+  const heroTitle = await page.locator('.hero .post-card--hero .post-card__title a').innerText();
+  await page.goto('/blog/');
+  await expect(page.locator('.post-list .post-card__title a').first()).toHaveText(heroTitle);
+  await page.goto('/');
   await expect(page.locator('.hero .post-card--side').first()).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Trending topics' })).toBeVisible();
   // Each category with posts gets a section with a "View all" link to its archive.
