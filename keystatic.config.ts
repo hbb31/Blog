@@ -116,7 +116,12 @@ export default config({
           label: 'Tags',
           itemLabel: (props) => props.value,
         }),
-        featured: fields.checkbox({ label: 'Featured on the Home page', defaultValue: false }),
+        featured: fields.checkbox({
+          label: 'Pin to Top stories',
+          description:
+            'The newest post is always the big banner on the Home page. Pinned posts appear first in the stories beside it.',
+          defaultValue: false,
+        }),
         coverImage: fields.image({
           label: 'Cover image',
           directory: 'src/assets/images/posts',
