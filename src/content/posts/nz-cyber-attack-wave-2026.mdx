@@ -1,0 +1,88 @@
+---
+title: "New Zealand's cyber attack wave: who was hit, how, and what to do"
+excerpt: "From the ODT and RNZ to Woolworths and Bunnings, a run of cyber attacks hit NZ organizations in late 2026. What happened, the attack types, and how to protect yourself."
+status: draft
+publishedAt: 2026-12-17
+categories:
+  - information-technology
+tags:
+  - "cybersecurity"
+  - "ransomware"
+  - "data-breach"
+  - "new-zealand"
+  - "scams"
+featured: false
+coverImage: ../../assets/images/posts/nz-cyber-attack-wave-2026/coverImage.jpg
+coverAlt: "Cover graphic reading \"NZ's cyber attack wave: who was hit, how, and what to do\" beside a shield with an open padlock and a breach warning"
+---
+
+In the space of a little over two weeks, some of New Zealand's best-known organizations went offline or admitted strangers had been inside their systems. Newspapers were laid out by hand, a national broadcaster lost its newsroom tools, and the country's biggest supermarket chain switched off online shopping in the run-up to Christmas.
+
+If you're a customer, you're probably wondering whether your details are out there. If you run IT, you're probably wondering whether you're next. I've pulled together what's been confirmed so far, the kinds of attack involved, and what to do about it. Investigations are still going, so some details will change.
+
+## What happened, in order
+
+![Timeline of confirmed attacks: Allied Media 24 November, RNZ 25 November, Play ransomware claims Allied Media 3 December, NZME and The Spinoff 4 December, Woolworths NZ online shopping shut 8 December, Bunnings breach disclosed 10 December](../../assets/images/posts/nz-cyber-attack-wave-2026/timeline.png)
+
+Here are the confirmed incidents, based on statements from the companies and reporting by RNZ, 1News, Stuff and the companies' own newsrooms.
+
+## The media attacks
+
+**Allied Media.** The publisher of the Otago Daily Times was [hit on 24 November](https://www.1news.co.nz/2026/11/24/cyberattack-on-allied-press-disrupts-systems-delays-newspapers/). Its production servers went down, staff built the paper manually, and several community titles came out late. The company later confirmed that files holding subscriber, advertiser and retailer records had been accessed, including [an older backup with the names, contact details and bank account numbers](https://www.odt.co.nz/news/allied-media-cyber-incident-questions-and-answers-kmg26ggj) of people paying by direct debit, though no credit card details. On 3 December, the Play ransomware group [claimed responsibility on its leak site](https://www.cyberdaily.au/security/14533-exclusive-kiwi-publisher-allied-media-responding-to-play-ransomware-attack).
+
+**RNZ.** A day later, RNZ staff [lost wi-fi, editorial systems and remote access](https://www.1news.co.nz/2026/11/25/rnz-investigates-potential-cyber-breach-newspapers-also-hit/). Some bulletins and automated programming were disrupted, and RNZ notified the National Cyber Security Centre (NCSC). I haven't seen any report of stolen data.
+
+**NZME and The Spinoff.** On 4 December, the NZ Herald's owner reported [unauthorized access to some subscriber systems](https://www.rnz.co.nz/news/business_media/2988744/unauthorised-access-nz-herald-owner-nzme-hit-in-cyber-attack), including its commenting platform, and turned comments off. The same day, The Spinoff said [about 2% of its user accounts](https://thespinoff.co.nz/business/04-12-2026/the-spinoff-is-latest-media-company-to-be-hit-by-cyber-attack) had been accessed, probably by an automated bot. No full card numbers or security codes were exposed.
+
+Are these linked? Nobody has shown that they are. RNZ's [explainer](https://www.rnz.co.nz/news/business_media/3078617/explainer-what-s-behind-all-the-cyber-hack-attacks-on-nz-media) notes that most attackers are opportunists who probe many targets and go after whatever gives way.
+
+## The retail attacks
+
+**Woolworths NZ.** Only days after criminals took millions of customer records from its sister business in Australia, the company found [signs of criminals in "additional systems"](https://www.1news.co.nz/2026/12/08/woolworths-shuts-nz-online-shopping-rewards-over-cyber-threat/). On 8 December, it shut its NZ website, app, delivery and click and collect, and suspended most Everyday Rewards features. Stores stayed open. As of mid-December, [it hadn't confirmed](https://www.stuff.co.nz/nz-news/361069180/woolworths-cyber-attack-what-we-know-and-what-we-still-dont) whether NZ customers' data was taken.
+
+**Bunnings.** On 10 December, Bunnings [disclosed that someone had accessed one of its databases](https://www.bunnings.co.nz/media-centre/2026/notice-regarding-bunnings-data-breach), exposing records for roughly 70,000 customers and suppliers on both sides of the Tasman. The data covered names, email addresses and some phone numbers, but no card details or dates of birth. Bunnings says the weakness is fixed, and parent company Wesfarmers [warned suppliers](https://www.itnews.com.au/news/bunnings-data-breach-impacts-70000-customers-and-suppliers-631034) to watch for fake payment instructions.
+
+This wave follows a rough year. The patient portal Manage My Health suffered a [ransomware and extortion attack](https://www.rnz.co.nz/news/top/584053/manage-my-health-data-breach-a-timeline-of-what-happened-and-everything-we-know-so-far) that affected roughly 120,000 patients.
+
+## The four kinds of attack behind the headlines
+
+![Four cards explaining attack types: ransomware and extortion, database break-ins, automated account attacks, and follow-on scams, each with an example from the 2026 incidents](../../assets/images/posts/nz-cyber-attack-wave-2026/attack-types.png)
+
+The headlines all say "cyber attack," but they describe quite different things.
+
+1. **Ransomware and extortion.** Criminals break in, copy data, and often lock systems, then demand payment to unlock them or to keep the data off the internet. Play's claim on Allied Media fits this pattern, and the production outage shows how it hurts a business even before any data leaks.
+2. **Database break-ins.** Attackers find a weak point, such as an unpatched server, an exposed database or stolen staff credentials, and quietly copy records. Bunnings' breach is the textbook case. You often don't notice until the data turns up for sale.
+3. **Automated account attacks.** Bots try usernames and passwords leaked from other sites, hoping people reused them. This is called credential stuffing, and it matches what The Spinoff described.
+4. **Follow-on scams.** The breach is often just step one. Stolen names, emails and bank details feed convincing phishing emails, fake "we've changed our bank account" invoices and scam calls. That's why Allied Media and Wesfarmers both issued payment warnings.
+
+## Why now?
+
+Reports are rising fast. According to a [write-up of the NCSC's latest quarterly figures](https://letsdatascience.com/news/new-zealand-cyber-incident-reports-hit-1694-in-q3-as-losses-758d26b7), the NCSC received 1,694 incident reports between July and September, up about 50% on the previous quarter, with $5.9 million in reported losses.
+
+Experts quoted by The Spinoff say [AI has made attacks quicker and cheaper to launch](https://thespinoff.co.nz/society/09-12-2026/the-surge-in-cyber-attacks-explained). Add busy end-of-year teams and lots of online shopping, and December is a good month for criminals.
+
+## What to do if you're a customer
+
+You don't need to panic, but a few steps are worth 10 minutes:
+
+- **Expect scams that use your real details.** Be suspicious of any email, text or call about these breaches, even if it knows your name. Go to the company's website yourself instead of following links.
+- **Never pay a "new" bank account** without phoning the business on a number you already have.
+- **Change reused passwords**, starting with your email, and use a password manager so every account gets its own.
+- **Turn on two-step verification** wherever it's offered.
+- **Report scams and breaches** to the [National Cyber Security Centre](https://www.ncsc.govt.nz/), which now runs the old CERT NZ reporting service.
+
+## What IT managers should take from this
+
+None of these attacks needed anything exotic. The basics still decide who gets hurt:
+
+- **Patch internet-facing systems first**, especially VPNs, remote access tools and anything with a public login.
+- **Require phishing-resistant multifactor authentication** for staff and admins, and rate-limit customer logins to blunt credential stuffing.
+- **Find your old backups and exports.** Allied Media's most sensitive leak came from an older backup. Delete data you don't need and encrypt what you keep.
+- **Test offline restores.** Can you run without your main systems for a week, as the ODT had to?
+- **Lock down payment changes.** Require a call-back on a known number before changing any supplier's bank details.
+- **Know your third parties.** Ask which vendors hold your customer data and how they'd tell you about a breach.
+- **Have a plan and a script.** Know who calls the NCSC, who talks to the Privacy Commissioner and what you'll tell customers on day one.
+
+## The bottom line
+
+This wave hit media companies and retailers, but the methods are generic: stolen data, locked systems and the scams that follow. For individuals, the best defense is skepticism and unique passwords. For organizations, it's patching, strong sign-in, less stored data and a rehearsed response. None of it is glamorous, and all of it works.
